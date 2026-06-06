@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Connexion — BiblioTech{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-0">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-book-half text-primary" style="font-size:2.5rem"></i>
+                    <h2 class="fw-bold mt-2">BiblioTech</h2>
+                    <p class="text-muted">Connectez-vous à votre compte</p>
+                </div>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Adresse email</label>
+                        <input type="email" name="email" class="form-control" placeholder="votre@email.com" required autofocus>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Mot de passe</label>
+                        <input type="password" name="mot_de_passe" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                    </button>
+                </form>
+                <hr class="my-4">
+                <p class="text-center text-muted mb-0">
+                    Pas encore de compte ? <a href="{{ url_for('inscription') }}" class="text-primary fw-semibold">S'inscrire</a>
+                </p>
+                <div class="alert alert-info mt-3 small mb-0">
+                    <strong>Compte admin demo :</strong><br>
+                    Email : admin@biblio.fr<br>Mot de passe : admin123
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

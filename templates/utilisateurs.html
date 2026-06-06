@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Utilisateurs — Admin{% endblock %}
+{% block content %}
+
+<h2 class="fw-bold mb-4"><i class="bi bi-people me-2 text-primary"></i>Gestion des utilisateurs</h2>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Inscription</th>
+                        <th>Emprunts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td class="text-muted">{{ user.id }}</td>
+                        <td class="fw-semibold">{{ user.nom }}</td>
+                        <td class="text-muted">{{ user.email }}</td>
+                        <td>
+                            {% if user.est_admin %}
+                            <span class="badge bg-danger"><i class="bi bi-shield-check me-1"></i>Admin</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Membre</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.date_inscription.strftime('%d/%m/%Y') }}</td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary">{{ user.emprunts|length }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
